@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Irrigacao Inteligente",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "solo", "top": -78, "left": -192.6, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": 150, "left": -268, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "bomba", "top": -105.4, "left": 172.8, "attrs": {} },
+    { "type": "wokwi-led", "id": "cultivo", "top": 25.2, "left": 196.2, "attrs": { "color": "purple", "label": "Luz cultivo" } },
+    { "type": "wokwi-led", "id": "critico", "top": 25.2, "left": 263.4, "attrs": { "color": "red", "label": "Solo critico" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 128.75, "left": 153.6, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 157.55, "left": 220.8, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "solo:VCC", "esp:3V3", "red", [] ],
+    [ "solo:GND", "esp:GND.1", "black", [] ],
+    [ "solo:SIG", "esp:34", "green", [] ],
+    [ "ldr:VCC", "esp:3V3", "red", [] ],
+    [ "ldr:GND", "esp:GND.1", "black", [] ],
+    [ "ldr:AO", "esp:35", "orange", [] ],
+    [ "bomba:VCC", "esp:5V", "red", [] ],
+    [ "bomba:GND", "esp:GND.2", "black", [] ],
+    [ "bomba:IN", "esp:25", "blue", [] ],
+    [ "esp:19", "r1:1", "violet", [] ],
+    [ "r1:2", "cultivo:A", "violet", [] ],
+    [ "cultivo:C", "esp:GND.3", "black", [] ],
+    [ "esp:21", "r2:1", "red", [] ],
+    [ "r2:2", "critico:A", "red", [] ],
+    [ "critico:C", "esp:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
